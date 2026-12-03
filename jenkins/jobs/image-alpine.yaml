@@ -23,6 +23,7 @@
         - "3.22"
         - "3.23"
         - "3.24"
+        - "3.25"
         - "edge"
 
     - axis:
@@ -54,7 +55,7 @@
 
         EXTRA_ARGS=""
         if [ "$release" = "edge" ]; then
-            EXTRA_ARGS="-o source.same_as=3.24"
+            EXTRA_ARGS="-o source.same_as=3.25"
         fi
 
         exec sudo /lxc-ci/bin/build-distro /lxc-ci/images/alpine.yaml \
