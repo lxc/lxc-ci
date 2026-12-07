@@ -434,6 +434,16 @@ actions:
 - trigger: post-packages
   action: |-
     #!/bin/sh
+    set -eux
+
+    # No longer enabled by the package
+    systemctl enable wicked.service
+  releases:
+  - tumbleweed
+
+- trigger: post-packages
+  action: |-
+    #!/bin/sh
     umount -l /etc/resolv.conf || true
     rm /etc/resolv.conf
     ln -sf ../run/systemd/resolve/stub-resolv.conf /etc/resolv.conf
