@@ -3,7 +3,7 @@ image:
 
 source:
   downloader: oraclelinux-http
-  url: https://ftp.icm.edu.pl/pub/Linux/dist/oracle-linux/
+  url: https://yum.oracle.com/ISOS/OracleLinux
 
 targets:
   lxc:
