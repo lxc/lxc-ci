@@ -48,7 +48,7 @@
         fi
 
         if [ "$CENTOS_VERSION" -ge "9" ]; then
-            EXTRA_ARGS="$EXTRA_ARGS -o source.url=https://mirror1.hs-esslingen.de/pub/Mirrors/centos-stream"
+            EXTRA_ARGS="$EXTRA_ARGS -o source.url=https://mirror.stream.centos.org"
         fi
 
         if [ "$CENTOS_VERSION" -eq "7" ]; then
