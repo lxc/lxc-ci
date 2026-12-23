@@ -117,13 +117,23 @@ def sign_file(path, target=None, clear=False):
     if os.path.exists(target):
         os.remove(target)
 
-    mode = "-b"
     if clear:
-        mode = "--clearsign"
+        # gpg truncates clearsigned lines past 19995 characters
+        with open(path) as fd:
+            data = json.dumps(json.load(fd), indent=1) + "\n"
+
+        subprocess.run(
+            ["gpg", "-u", GPG_KEYID, "-o", target, "-a", "--clearsign"],
+            input=data.encode(),
+            stderr=subprocess.DEVNULL,
+            stdout=subprocess.DEVNULL,
+        )
+
+        return
 
     with open(os.devnull, "w") as devnull:
         subprocess.call(
-            ["gpg", "-u", GPG_KEYID, "-o", target, "-a", mode, path],
+            ["gpg", "-u", GPG_KEYID, "-o", target, "-a", "-b", path],
             stderr=devnull,
             stdout=devnull,
         )
