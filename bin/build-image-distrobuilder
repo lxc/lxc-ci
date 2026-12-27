@@ -126,6 +126,9 @@ if [ "${DISTRO}" = "bookworm" ]; then
 elif [ "$(uname -m)" != "loongarch64" ]; then
     # Ubuntu 26.10 only publishes SHA512 checksums, needs debootstrap >= 1.0.145.
     apt-get install --yes --no-install-recommends debootstrap/unstable
+
+    # Stable keyring carries expired Arch packager keys.
+    apt-get install --yes --no-install-recommends archlinux-keyring/unstable
 else
     apt-get install --yes --no-install-recommends debootstrap
 fi
